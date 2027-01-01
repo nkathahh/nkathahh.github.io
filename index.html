@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,8 +22,9 @@
   <a class="logo" href="#top">&lt; Nelly Nkatha /&gt;</a>
   <nav aria-label="Main">
     <a href="#about">About</a>
+    <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
-    <a href="#stack">Stack</a>
+    <a class="wide-only" href="#stack">Stack</a>
     <a href="#achievements">Achievements</a>
     <a class="cta" href="#contact">Contact</a>
   </nav>
@@ -67,9 +68,7 @@ const [[profile]] = await pool
       <p class="actions">
         <a class="button" href="#projects">View projects</a>
         <a class="button ghost" href="mailto:nellmuriuki@gmail.com">Email me</a>
-        <!-- CV: add your PDF to this folder as Nelly-Nkatha-CV.pdf, then remove the comment marks around the next line
         <a class="button ghost" href="Nelly-Nkatha-CV.pdf">Download CV</a>
-        -->
       </p>
       <p class="hint code">Scroll to take one of my apps apart.</p>
     </section>
@@ -95,11 +94,40 @@ const [[profile]] = await pool
 </div>
 
 <section id="about" class="wrap about">
-  <h2>About me</h2>
+  <img src="images/nelly-nkatha.webp" width="880" height="1100" loading="lazy" alt="Nelly Nkatha in a white shirt, black waistcoat and tie, standing outside on a sunny day">
   <div>
+    <h2>About me</h2>
     <p class="big">I like owning a feature all the way through: how the data is stored, how the API protects it and how it feels to use on a phone.</p>
-    <p>Most of what I build starts with a problem close to home, from tea farmers waiting on payments to staff looking for a mentor. I graduate in July 2027. I’ve interned at Pacis Insurance and volunteered at Reby Peter Group of Schools, and I’m a member of the Strathmore Computing and Engineering Students Association.</p>
+    <p>Most of what I build starts with a problem close to home, from tea farmers waiting on payments to staff looking for a mentor. I’ve made the Dean’s List three years in a row and I graduate from Strathmore in July 2027.</p>
+    <p>I’m also a member of the Strathmore Computing and Engineering Students Association.</p>
   </div>
+</section>
+
+<section id="experience" class="wrap experience">
+  <h2>Experience</h2>
+  <ol>
+    <li>
+      <p class="code when">Feb to Mar 2026</p>
+      <div>
+        <h3>ICT attachment, Pacis Insurance</h3>
+        <p>I tested the company’s customer portal from registration to buying a policy. After an update, I found journeys that had stopped working and documented them for the developers. I also helped on the helpdesk and compared digital signature platforms.</p>
+      </div>
+    </li>
+    <li>
+      <p class="code when">Jan to Mar 2025</p>
+      <div>
+        <h3>ICT intern, Pacis Insurance</h3>
+        <p>I set up live chat with Tawk.to so customers could get help faster. I also fixed everyday computer and software problems for staff.</p>
+      </div>
+    </li>
+    <li>
+      <p class="code when">Jan to Mar 2024</p>
+      <div>
+        <h3>Volunteer French teacher, Reby Peter Group of Schools</h3>
+        <p>I taught French to Grades 1 to 3, which is good practice for explaining things simply.</p>
+      </div>
+    </li>
+  </ol>
 </section>
 
 <section id="projects" class="projects">
@@ -126,52 +154,46 @@ const [[profile]] = await pool
       </div>
     </article>
 
-    <article class="umbra">
-      <div class="game">
-        <canvas id="game" width="320" height="180" tabindex="0" role="img" aria-label="Mini version of UMBRA, a first-person dungeon. Press Play, then use the arrow keys or W A S D to move."></canvas>
-        <p class="score code" id="score" aria-live="polite" hidden></p>
-        <button class="button" id="play">Play the mini version</button>
-        <div class="pad" hidden>
-          <button data-k="ArrowLeft" aria-label="Turn left">◀</button>
-          <button data-k="ArrowUp" aria-label="Walk forward">▲</button>
-          <button data-k="ArrowDown" aria-label="Walk back">▼</button>
-          <button data-k="ArrowRight" aria-label="Turn right">▶</button>
-        </div>
-      </div>
-      <div class="split">
-        <div>
-          <h3>UMBRA</h3>
-          <p class="tech">C++, OpenGL, GLSL</p>
-        </div>
-        <div>
-          <p>A first-person dungeon game built by six of us for a computer graphics course. I managed the repository and made the map and minimap. I also wrote the OpenGL renderer and game loop that turned the group’s work into one playable game.</p>
-          <p>The one above is a small JavaScript version of level 1. Find the five blue relics.</p>
-          <p class="links"><a href="images/umbra-gameplay.mp4">Watch the full version</a> <a href="https://github.com/nkathahh/umbra">Read the code</a></p>
-        </div>
-      </div>
-    </article>
-
-    <div class="more">
-      <article class="chai">
+    <div class="pair">
+      <article>
+        <img src="images/cookease-home.webp" width="1280" height="800" loading="lazy" alt="CookEase home page with the headline Discover your next favourite recipe">
+        <h3>CookEase</h3>
+        <p class="tech">Express, MySQL, EJS</p>
+        <p>A solo project for finding, saving and sharing recipes. It has live search, photo uploads, three kinds of account and a JSON API protected by tokens.</p>
+        <p class="links"><a href="https://github.com/nkathahh/cookease">Read the code</a></p>
+      </article>
+      <article>
         <img src="images/chaiconnect-home.webp" width="1280" height="760" loading="lazy" alt="ChaiConnect home page with the headline Connecting Every Leaf of Kenya’s Tea Industry">
         <h3>ChaiConnect</h3>
         <p class="tech">Express, MySQL, JavaScript</p>
         <p>A tea supply chain platform for Kenya. Farmers track deliveries and payments, factory staff record and grade tea and extension officers schedule farm visits.</p>
         <p class="links"><a href="https://github.com/nkathahh/ChaiConnectUpdated">Read the code</a></p>
       </article>
+      <article>
+        <img class="mid" src="images/umbra.webp" width="960" height="540" loading="lazy" alt="A brick dungeon corridor lit by a torch in UMBRA">
+        <h3>UMBRA</h3>
+        <p class="tech">C++, OpenGL, GLSL</p>
+        <p>A first-person dungeon game built by six of us. I managed the repository, made the map and minimap and wrote the OpenGL renderer and game loop.</p>
+        <p class="links"><a href="umbra-demo.html">Play the live demo</a> <a href="https://github.com/nkathahh/umbra">Read the code</a></p>
+      </article>
       <div>
         <article>
           <h3>MindSpace</h3>
           <p class="tech">Kotlin, Jetpack Compose, Firebase</p>
-          <p>A solo project: an Android app I built to connect people with psychologists. Clients book sessions, keep a journal and track their mood, and an admin approves every psychologist first.</p>
+          <p>A solo Android app that connects people with psychologists. Clients book sessions, keep a journal and track their mood.</p>
           <p class="links"><a href="https://github.com/nkathahh/MindSpaceMobileApp">Read the code</a></p>
         </article>
         <article>
-          <h3>Servika</h3>
-          <p>A 2024 group project that helps people in Nairobi find verified fundis for repairs and home services.</p>
+          <h3>Java desktop apps</h3>
+          <p class="tech">Java, Swing, MySQL</p>
+          <p>Two solo projects. WasteWise books and tracks waste pickups. Pharmacy System links a doctor’s prescriptions to stock and expiry dates.</p>
+          <!-- Add once both repos are on GitHub
+          <p class="links"><a href="https://github.com/nkathahh/wastewise">WasteWise code</a> <a href="https://github.com/nkathahh/pharmacy-system">Pharmacy System code</a></p>
+          -->
         </article>
       </div>
     </div>
+    <p class="fine also">I also worked on Servika, a 2024 group project for finding verified fundis in Nairobi.</p>
   </div>
 </section>
 
@@ -179,15 +201,16 @@ const [[profile]] = await pool
   <h2>Technical stack</h2>
   <div class="skills">
     <div><h3>Frontend</h3><dl>
-      <dt>JavaScript</dt><dd>AlumNet, ChaiConnect</dd>
-      <dt>HTML and CSS</dt><dd>AlumNet, ChaiConnect</dd>
+      <dt>JavaScript</dt><dd>AlumNet, CookEase, ChaiConnect</dd>
+      <dt>HTML and CSS</dt><dd>AlumNet, CookEase, ChaiConnect</dd>
       <dt>Kotlin</dt><dd>MindSpace</dd></dl></div>
     <div><h3>Backend</h3><dl>
-      <dt>Node.js and Express</dt><dd>AlumNet, ChaiConnect</dd>
+      <dt>Node.js and Express</dt><dd>AlumNet, CookEase, ChaiConnect</dd>
       <dt>Python and Flask</dt><dd>AlumNet</dd>
+      <dt>Java</dt><dd>WasteWise, Pharmacy System</dd>
       <dt>C++</dt><dd>UMBRA</dd></dl></div>
     <div><h3>Data and tools</h3><dl>
-      <dt>MySQL</dt><dd>AlumNet, ChaiConnect</dd>
+      <dt>MySQL</dt><dd>AlumNet, CookEase, ChaiConnect</dd>
       <dt>Firebase</dt><dd>MindSpace</dd>
       <dt>Docker, Azure and GitHub Actions</dt><dd>AlumNet</dd></dl></div>
   </div>
@@ -230,6 +253,6 @@ const [[profile]] = await pool
     </form>
   </div>
 </footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

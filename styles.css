@@ -90,8 +90,6 @@ h1 span { display: block; font-size: clamp(3rem, 6.4vw, 6rem); font-weight: 900;
   opacity: 1; transform: translate3d(0, 0, 40em) rotateX(0deg) rotateZ(0deg) scale(1.12); box-shadow: 0 0 6em rgb(0 188 212 / .35);
 }
 
-.about { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem 4rem; }
-.about p { margin: 0; } .about p + p { margin-top: 1.5rem; }
 .about .big { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.35; font-weight: 600; color: #fff; }
 
 .projects { background: var(--card); }
@@ -113,10 +111,6 @@ h1 span { display: block; font-size: clamp(3rem, 6.4vw, 6rem); font-weight: 900;
 .pad button { flex: 1; min-height: 56px; border: 0; border-left: 1px solid var(--line); background: #2a2a2a; color: var(--amber); font-size: 1.2rem; touch-action: none; user-select: none; -webkit-user-select: none; }
 @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
 
-.more { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem clamp(2rem, 6vw, 5rem); margin-top: clamp(4.5rem, 10vw, 8rem); }
-.more article + article { margin-top: 3rem; }
-.more .tech { margin-top: .5rem; }
-.chai img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; width: 100%; border-radius: 8px; margin-bottom: 1.75rem; }
 
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
 .skills h3 { font-size: 1.3rem; padding-bottom: .8rem; border-bottom: 2px solid var(--cyan); }
@@ -134,6 +128,25 @@ footer { background: var(--card); }
 .mail { font: 700 clamp(1.25rem, 5vw, 3.2rem)/1.2 "Fira Code", monospace; color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .mail:hover { color: #fff; }
 
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.about img { width: 100%; border-radius: 8px; border-bottom: 4px solid var(--cyan); }
+.about p { margin-top: 1.5rem; }
+
+.experience { padding-top: 0; }
+.experience ol { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.experience li { display: grid; grid-template-columns: 1fr 3fr; gap: .25rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.experience h3 { font-size: 1.35rem; color: #fff; }
+.experience p { margin-top: .6rem; } .experience .when { margin: .15rem 0 0; color: var(--cyan); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem clamp(2rem, 5vw, 4rem); margin-top: clamp(4rem, 8vw, 6.5rem); }
+.pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 1.5rem; }
+.pair .mid { object-position: center; }
+.pair .tech { margin-top: .5rem; } .pair div article + article { margin-top: 3rem; }
+.also { margin-top: 3.5rem; }
+
+.demo { max-width: 960px; padding-block: 3rem; } .demo h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+.demo .game { margin-top: 1.5rem; }
+
 @media (max-width: 860px) {
   :root { --bar: 92px; }
   .bar { flex-direction: column; justify-content: center; gap: .1rem; padding: .5rem .75rem; }
@@ -145,7 +158,11 @@ footer { background: var(--card); }
   .step { min-height: 62svh; padding-block: 1.75rem; }
   .step p { font-size: 1.05rem; }
   .hero { justify-content: flex-start; }
-  .about, .split, .more, .skills { grid-template-columns: minmax(0, 1fr); }
+  .about img { max-width: 420px; }
+  .bar nav .wide-only { display: none; }
+  .experience li { grid-template-columns: minmax(0, 1fr); }
+  .demo-bar { flex-direction: row; justify-content: space-between; }
+  .about, .split, .pair, .skills { grid-template-columns: minmax(0, 1fr); }
   .certs { grid-template-columns: 1fr 1fr; }
   .alumnet .desk { width: 100%; }
   .alumnet .phone { bottom: -2rem; right: .5rem; width: 30%; border-width: 4px; border-radius: 16px; }

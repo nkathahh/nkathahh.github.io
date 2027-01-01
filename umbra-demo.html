@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMBRA live demo | Nelly Nkatha Muriuki</title>
+<meta name="description" content="Play a small browser version of UMBRA, a first-person dungeon game.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<header class="bar demo-bar">
+  <a class="logo" href="./">&lt; Nelly Nkatha /&gt;</a>
+  <nav aria-label="Main"><a href="./#projects">Back to projects</a></nav>
+</header>
+<main class="wrap demo">
+  <h1>UMBRA live demo</h1>
+  <p>Find the five blue relics. Use the arrow keys or W A S D, or the buttons on a phone.</p>
+  <div class="game">
+    <canvas id="game" width="320" height="180" tabindex="0" role="img" aria-label="A first-person dungeon. Press Play, then use the arrow keys or W A S D to move."></canvas>
+    <p class="score code" id="score" aria-live="polite" hidden></p>
+    <button class="button" id="play">Play</button>
+    <div class="pad" hidden>
+      <button data-k="ArrowLeft" aria-label="Turn left">◀</button>
+      <button data-k="ArrowUp" aria-label="Walk forward">▲</button>
+      <button data-k="ArrowDown" aria-label="Walk back">▼</button>
+      <button data-k="ArrowRight" aria-label="Turn right">▶</button>
+    </div>
+  </div>
+  <p class="fine">This is a small JavaScript version of level 1. The full game is written in C++ and OpenGL.</p>
+  <p class="links"><a href="images/umbra-gameplay.mp4">Watch the full game</a> <a href="https://github.com/nkathahh/umbra">Read the code</a></p>
+</main>
+<script src="umbra-demo.js"></script>
+</body>
+</html>
