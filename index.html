@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,13 +87,12 @@ const [[profile]] = await pool
     <section class="step" data-step="4">
       <h2>Where it all lives</h2>
       <p>MySQL holds profiles, requests, mentor capacity and cached vectors, built up through 28 versioned migrations. A vector is only worked out again when its profile changes.</p>
-      <p class="links"><a href="https://alumnet.pages.dev">Open AlumNet</a> <!-- AlumNet code link: put back once database/dataset_users.csv is out of the repo and its history
-     <a href="https://github.com/nkathahh/AlumNet">Read the code</a> --></p>
+      <p class="links"><a href="https://alumnet.pages.dev">Open AlumNet</a> <a href="https://github.com/nkathahh/AlumNet">Read the code</a></p>
     </section>
   </div>
 </div>
 
-<section id="about" class="wrap about">
+<section id="about" class="wrap about" data-compile=".about">
   <img src="images/nelly-nkatha.webp" width="880" height="1100" loading="lazy" alt="Nelly Nkatha in a white shirt, black waistcoat and tie, standing outside on a sunny day">
   <div>
     <h2>About me</h2>
@@ -103,7 +102,7 @@ const [[profile]] = await pool
   </div>
 </section>
 
-<section id="experience" class="wrap experience">
+<section id="experience" class="wrap experience" data-compile=".experience">
   <h2>Experience</h2>
   <ol>
     <li>
@@ -131,73 +130,80 @@ const [[profile]] = await pool
 </section>
 
 <section id="projects" class="projects">
-  <div class="wrap">
-    <h2>Featured projects</h2>
-
-    <article class="alumnet">
-      <figure>
-        <img class="desk" src="images/alumnet-mentors.webp" width="1600" height="1000" loading="lazy" alt="AlumNet mentor directory with a search box, filters and mentor cards showing skills and free places">
-        <img class="phone" src="images/alumnet-phone.webp" width="585" height="1200" loading="lazy" alt="AlumNet home page on a phone, showing a mentee’s four-step journey to a first meeting">
-      </figure>
-      <div class="split">
-        <div>
+  <h2 class="wrap">Featured projects</h2>
+  <div class="show">
+    <div class="view">
+      <article class="scene alumnet" id="alumnet" data-name="AlumNet">
+        <div class="pic"><img class="main" src="images/alumnet-mentors.webp" width="1600" height="1000" alt="AlumNet mentor directory with a search box, filters and mentor cards showing skills and free places"><img class="phone" src="images/alumnet-phone.webp" width="585" height="1200" alt="AlumNet home page on a phone, showing a mentee’s four-step journey to a first meeting"></div>
+        <div class="copy">
           <h3>AlumNet</h3>
           <p class="tech">Express, MySQL, Python, Flask, Docker, Azure</p>
+          <p>When experienced staff leave, their knowledge leaves with them. AlumNet, my final-year capstone, connects current Kenya Airways staff with former staff who can guide them.</p>
+          <p class="fine">112 automated API tests run on every push. The people shown are synthetic.</p>
+          <p class="links"><a href="https://alumnet.pages.dev">Open the live site</a> <a href="https://github.com/nkathahh/AlumNet">Read the code</a></p>
         </div>
-        <div>
-          <p>When experienced staff leave, their knowledge leaves with them. AlumNet connects current Kenya Airways staff with former staff who can guide them. It checks sign-ups against HR records, screens posts for scams and gives admins a full console. It’s my final-year capstone, built around a Kenya Airways use case.</p>
-          <p>111 automated API tests, plus browser checks for security and accessibility, run on every push.</p>
-          <p class="links"><a href="https://alumnet.pages.dev">Open the live site</a> <!-- AlumNet code link: put back once database/dataset_users.csv is out of the repo and its history
-     <a href="https://github.com/nkathahh/AlumNet">Read the code</a> --></p>
-          <p class="fine">People in the screenshots are synthetic.</p>
+      </article>
+      <article class="scene cookease" id="cookease" data-name="CookEase">
+        <div class="pic"><img class="main" src="images/cookease-home.webp" width="1280" height="800" loading="lazy" alt="CookEase home page with the headline Discover your next favourite recipe"></div>
+        <div class="copy">
+          <h3>CookEase</h3>
+          <p class="tech">Express, MySQL, EJS</p>
+          <p>A solo project for finding, saving and sharing recipes. It has live search, photo uploads, three kinds of account and a JSON API protected by tokens.</p>
+          <p class="links"><a href="https://github.com/nkathahh/cookease">Read the code</a></p>
         </div>
-      </div>
-    </article>
-
-    <div class="pair">
-      <article>
-        <img src="images/cookease-home.webp" width="1280" height="800" loading="lazy" alt="CookEase home page with the headline Discover your next favourite recipe">
-        <h3>CookEase</h3>
-        <p class="tech">Express, MySQL, EJS</p>
-        <p>A solo project for finding, saving and sharing recipes. It has live search, photo uploads, three kinds of account and a JSON API protected by tokens.</p>
-        <p class="links"><a href="https://github.com/nkathahh/cookease">Read the code</a></p>
       </article>
-      <article>
-        <img src="images/chaiconnect-home.webp" width="1280" height="760" loading="lazy" alt="ChaiConnect home page with the headline Connecting Every Leaf of Kenya’s Tea Industry">
-        <h3>ChaiConnect</h3>
-        <p class="tech">Express, MySQL, JavaScript</p>
-        <p>A tea supply chain platform for Kenya. Farmers track deliveries and payments, factory staff record and grade tea and extension officers schedule farm visits.</p>
-        <p class="links"><a href="https://github.com/nkathahh/ChaiConnectUpdated">Read the code</a></p>
+      <article class="scene chaiconnect" id="chaiconnect" data-name="ChaiConnect">
+        <div class="pic"><img class="main" src="images/chaiconnect-home.webp" width="1280" height="760" loading="lazy" alt="ChaiConnect home page with the headline Connecting Every Leaf of Kenya’s Tea Industry"></div>
+        <div class="copy">
+          <h3>ChaiConnect</h3>
+          <p class="tech">Express, MySQL, JavaScript</p>
+          <p>A tea supply chain platform for Kenya. Farmers track deliveries and payments, factory staff record and grade tea and extension officers schedule farm visits.</p>
+          <p class="links"><a href="https://github.com/nkathahh/ChaiConnectUpdated">Read the code</a></p>
+        </div>
       </article>
-      <article>
-        <img class="mid" src="images/umbra.webp" width="960" height="540" loading="lazy" alt="A brick dungeon corridor lit by a torch in UMBRA">
-        <h3>UMBRA</h3>
-        <p class="tech">C++, OpenGL, GLSL</p>
-        <p>A first-person dungeon game built by six of us. I managed the repository, made the map and minimap and wrote the OpenGL renderer and game loop.</p>
-        <p class="links"><a href="umbra-demo.html">Play the live demo</a> <a href="https://github.com/nkathahh/umbra">Read the code</a></p>
+      <article class="scene umbra" id="umbra" data-name="UMBRA">
+        <div class="pic"><img class="main" src="images/umbra.webp" width="1280" height="720" loading="lazy" alt="A brick dungeon corridor lit by a torch in UMBRA"></div>
+        <div class="copy">
+          <h3>UMBRA</h3>
+          <p class="tech">C++, OpenGL, GLSL</p>
+          <p>A first-person dungeon game built by six of us. I managed the repository, made the map and minimap and wrote the OpenGL renderer and game loop.</p>
+          <p class="links"><a href="umbra-demo.html">Play the live demo</a> <a href="https://github.com/nkathahh/umbra">Read the code</a></p>
+        </div>
       </article>
-      <div>
-        <article>
+      <article class="scene mindspace" id="mindspace" data-name="MindSpace">
+        <div class="pic"><pre class="main" role="img" aria-label="Kotlin code from MindSpace that describes one mood entry"><span><i>data class</i> MoodEntry(</span>
+<span>  <i>val</i> id: <b>String</b> = "",</span>
+<span>  <i>val</i> userId: <b>String</b> = "",</span>
+<span>  <i>val</i> mood: <b>String</b> = "",</span>
+<span>  <i>val</i> emoji: <b>String</b> = "",</span>
+<span>  <i>val</i> note: <b>String</b> = "",</span>
+<span>  <i>val</i> timestamp: <b>Timestamp</b></span>
+<span>)</span></pre></div>
+        <div class="copy">
           <h3>MindSpace</h3>
           <p class="tech">Kotlin, Jetpack Compose, Firebase</p>
           <p>A solo Android app that connects people with psychologists. Clients book sessions, keep a journal and track their mood.</p>
           <p class="links"><a href="https://github.com/nkathahh/MindSpaceMobileApp">Read the code</a></p>
-        </article>
-        <article>
+        </div>
+      </article>
+      <article class="scene java" id="java" data-name="Java desktop apps">
+        <div class="pic"><figure class="win one"><figcaption>WasteWise</figcaption><img src="images/wastewise-menu.webp" width="600" height="500" loading="lazy" alt="WasteWise main menu with buttons to schedule and track a pickup"></figure><figure class="win two"><figcaption>Pharmacy System</figcaption><img src="images/pharmacy-menu.webp" width="1024" height="640" loading="lazy" alt="Pharmacy System menu with buttons to sell prescribed drugs and view stock"></figure></div>
+        <div class="copy">
           <h3>Java desktop apps</h3>
           <p class="tech">Java, Swing, MySQL</p>
           <p>Two solo projects. WasteWise books and tracks waste pickups. Pharmacy System links a doctor’s prescriptions to stock and expiry dates.</p>
           <!-- Add once both repos are on GitHub
           <p class="links"><a href="https://github.com/nkathahh/wastewise">WasteWise code</a> <a href="https://github.com/nkathahh/pharmacy-system">Pharmacy System code</a></p>
           -->
-        </article>
-      </div>
+        </div>
+      </article>
+      <div class="reel" role="group" aria-label="Go to a project" hidden></div>
     </div>
-    <p class="fine also">I also worked on Servika, a 2024 group project for finding verified fundis in Nairobi.</p>
   </div>
+  <p class="wrap fine also">I also worked on Servika, a 2024 group project for finding verified fundis in Nairobi.</p>
 </section>
 
-<section id="stack" class="wrap">
+<section id="stack" class="wrap" data-compile=".skills">
   <h2>Technical stack</h2>
   <div class="skills">
     <div><h3>Frontend</h3><dl>
@@ -237,11 +243,9 @@ const [[profile]] = await pool
       <p><a class="mail" href="mailto:nellmuriuki@gmail.com">nellmuriuki@gmail.com</a></p>
       <p class="links"><a href="https://github.com/nkathahh">GitHub</a> <a href="https://www.linkedin.com/in/nelly-muriuki-564703190/">LinkedIn</a></p>
     </div>
-    <!-- Messages are forwarded to my inbox by FormSubmit (formsubmit.co) -->
-    <form id="contact-form" action="https://formsubmit.co/nellmuriuki@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from your portfolio">
-      <input type="hidden" name="_template" value="table">
-      <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <!-- Put the free Web3Forms key in data-key to have messages emailed straight to me. Until then the button opens the visitor’s email app. -->
+    <form id="contact-form" data-key="" action="mailto:nellmuriuki@gmail.com" method="post" enctype="text/plain">
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="name">Your name</label>
       <input id="name" name="name" autocomplete="name" maxlength="100" required>
       <label for="email">Your email</label>
@@ -253,6 +257,7 @@ const [[profile]] = await pool
     </form>
   </div>
 </footer>
-<script src="script.js?v=4"></script>
+<dialog id="viewer" aria-label="Certificate"><img alt=""><button class="button">Close</button></dialog>
+<script src="script.js?v=5"></script>
 </body>
 </html>

@@ -92,15 +92,6 @@ h1 span { display: block; font-size: clamp(3rem, 6.4vw, 6rem); font-weight: 900;
 
 .about .big { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.35; font-weight: 600; color: #fff; }
 
-.projects { background: var(--card); }
-.projects > .wrap > article { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
-.projects > .wrap > article + article { margin-top: clamp(4.5rem, 10vw, 8rem); }
-.split { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 4rem; margin-top: 2rem; }
-.split p:first-child { margin-top: .3rem; } .split .tech { margin-top: .6rem; }
-.alumnet figure { position: relative; margin: 0; }
-.alumnet .desk { width: 90%; border-top: 3px solid var(--cyan); border-radius: 8px; }
-.alumnet .phone { position: absolute; right: 0; bottom: -1.5rem; width: 22%; border: 7px solid var(--bg); border-radius: 26px; }
-
 .game { position: relative; background: #000; border-radius: 8px; border-top: 3px solid var(--amber); overflow: hidden; }
 .game canvas { width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; touch-action: manipulation; }
 .game canvas:focus-visible { outline-offset: -4px; }
@@ -138,12 +129,6 @@ footer { background: var(--card); }
 .experience h3 { font-size: 1.35rem; color: #fff; }
 .experience p { margin-top: .6rem; } .experience .when { margin: .15rem 0 0; color: var(--cyan); }
 
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem clamp(2rem, 5vw, 4rem); margin-top: clamp(4rem, 8vw, 6.5rem); }
-.pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 1.5rem; }
-.pair .mid { object-position: center; }
-.pair .tech { margin-top: .5rem; } .pair div article + article { margin-top: 3rem; }
-.also { margin-top: 3.5rem; }
-
 .demo { max-width: 960px; padding-block: 3rem; } .demo h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
 .demo .game { margin-top: 1.5rem; }
 
@@ -162,11 +147,8 @@ footer { background: var(--card); }
   .bar nav .wide-only { display: none; }
   .experience li { grid-template-columns: minmax(0, 1fr); }
   .demo-bar { flex-direction: row; justify-content: space-between; }
-  .about, .split, .pair, .skills { grid-template-columns: minmax(0, 1fr); }
+  .about, .skills { grid-template-columns: minmax(0, 1fr); }
   .certs { grid-template-columns: 1fr 1fr; }
-  .alumnet .desk { width: 100%; }
-  .alumnet .phone { bottom: -2rem; right: .5rem; width: 30%; border-width: 4px; border-radius: 16px; }
-  .alumnet .split { margin-top: 3.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -193,4 +175,105 @@ form .trap { position: absolute; left: -9999px; width: 1px; }
 @media (max-width: 860px) {
   .certs { grid-template-columns: 1fr 1fr; }
   .contact { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Projects: one pinned stage, and every project brings its own entrance ---------- */
+.projects { padding-top: clamp(3rem, 8vw, 6rem); }
+.projects > h2.wrap { padding-block: 0 2rem; }
+.also.wrap { padding-block: 2rem 0; }
+.scene { width: min(1280px, 100% - 2.5rem); margin: 0 auto 5rem; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.scene h3 { font-size: clamp(1.9rem, 4vw, 3.2rem); color: #fff; }
+.scene .tech { margin-top: .6rem; color: var(--tone, var(--cyan)); }
+.alumnet { --tone: #ff8f9a; } .cookease { --tone: #ffb454; } .chaiconnect { --tone: #7fd894; } .umbra { --tone: #ff9d4d; } .mindspace { --tone: #b3b8ff; } .java { --tone: #7fd3ee; }
+.pic { position: relative; aspect-ratio: 16 / 10; }
+.pic > .main { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 8px; }
+.umbra .main { object-position: center; }
+.pic .phone { position: absolute; right: -2%; bottom: -6%; width: 21%; border: 5px solid #121212; border-radius: 18px; }
+pre.main { margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 9%; background: #232849; color: #e8eaff; font: 500 clamp(.72rem, 1.55vw, 1.25rem)/1.75 "Fira Code", monospace; white-space: pre; overflow: hidden; }
+pre.main i { font-style: normal; color: #b3b8ff; } pre.main b { font-weight: 500; color: #ffb454; }
+.java .pic { background: #17485a; border-radius: 8px; }
+.win { position: absolute; margin: 0; border: 2px solid #0b2029; background: #0b2029; }
+.win figcaption { padding: .35em .7em; font: 500 .8rem/1.4 "Fira Code", monospace; color: #fff; }
+.win img { width: 100%; }
+.win.one { width: 47%; left: 6%; top: 8%; } .win.two { width: 60%; right: 5%; bottom: 8%; }
+
+.live .view { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); overflow: clip; background: var(--scene, #1d1416); }
+.live .scene { position: absolute; inset: 0 0 3.5rem; margin: auto; opacity: 0; pointer-events: none; --t: 0; --out: 0; }
+.live .scene.seen { opacity: 1; } .live .scene.now { pointer-events: auto; }
+.live .copy { opacity: calc(clamp(0, (var(--t) - .55) * 2.6, 1) * clamp(0, 1 - var(--out) * 2.4, 1)); transform: translateY(calc((1 - clamp(0, (var(--t) - .5) * 2, 1)) * 2.5rem - var(--out) * 4rem)); }
+.live .pic { transform: scale(calc(1 - var(--out) * .07)); filter: brightness(calc(1 - var(--out) * .45)); }
+.live .scene:not(.done) .cut ~ .main, .live .scene.done .cut { visibility: hidden; }
+.reel { position: absolute; z-index: 9; left: 0; right: 0; bottom: .9rem; display: flex; justify-content: center; gap: clamp(.4rem, 2vw, 1.75rem); }
+.reel[hidden] { display: none; }
+.reel button { padding: .7rem .2rem; border: 0; background: none; color: #b5b5b5; font: 500 .9rem/1 "Fira Code", monospace; cursor: pointer; border-bottom: 3px solid transparent; }
+.reel button:hover { color: #fff; } .reel [aria-current] { color: #fff; border-color: var(--cyan); }
+
+/* AlumNet: two halves find each other */
+.cut { position: absolute; inset: 0; background-size: 100% 100%; border-radius: 8px; }
+.alumnet .cut { --k: clamp(0, var(--t) / .8, 1); clip-path: inset(0 50% 0 0); transform: translateX(calc((1 - var(--k)) * (1 - var(--k)) * -75vw)) rotate(calc((1 - var(--k)) * -14deg)); }
+.alumnet .cut + .cut { clip-path: inset(0 0 0 50%); transform: translateX(calc((1 - var(--k)) * (1 - var(--k)) * 75vw)) rotate(calc((1 - var(--k)) * 14deg)); }
+.live .alumnet .phone { transform: translateY(calc((1 - clamp(0, (var(--t) - .6) * 2.5, 1)) * 60vh)); opacity: calc(1 - var(--out) * 3); }
+
+/* CookEase: chopped into strips that land one by one */
+.cookease .cut { --k: clamp(0, (var(--t) - var(--n) * .065) / .5, 1); border-radius: 0; clip-path: inset(0 calc(100% - (var(--n) + 1) * 12.5% - .5px) 0 calc(var(--n) * 12.5%)); transform: translateY(calc((1 - var(--k)) * (1 - var(--k)) * var(--dir) * 120vh)) rotate(calc((1 - var(--k)) * var(--dir) * 5deg)); }
+
+/* ChaiConnect: tea leaves open until they become the page */
+.live .chaiconnect:not(.done) .main {
+  --leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 92C2 40 40 4 94 6 98 60 62 98 8 92Z'/%3E%3C/svg%3E");
+  --a: calc(var(--t) * var(--t) * 420%); --b: calc(clamp(0, var(--t) - .15, 1) * 190%); --c: calc(clamp(0, var(--t) - .3, 1) * 170%);
+  -webkit-mask: var(--leaf) 50% 50% / var(--a) auto no-repeat, var(--leaf) 8% 20% / var(--b) auto no-repeat, var(--leaf) 92% 85% / var(--b) auto no-repeat, var(--leaf) 85% 5% / var(--c) auto no-repeat, var(--leaf) 12% 95% / var(--c) auto no-repeat;
+  mask: var(--leaf) 50% 50% / var(--a) auto no-repeat, var(--leaf) 8% 20% / var(--b) auto no-repeat, var(--leaf) 92% 85% / var(--b) auto no-repeat, var(--leaf) 85% 5% / var(--c) auto no-repeat, var(--leaf) 12% 95% / var(--c) auto no-repeat;
+}
+
+/* UMBRA: the lights go out, then a torch walks in */
+.live .umbra .pic::before { content: ""; position: absolute; inset: 0; border-radius: 8px; background: #000; opacity: clamp(0, var(--t) * 5, 1); }
+.live .umbra .main { position: relative; }
+.live .umbra:not(.done) .main { --r: calc(clamp(0, var(--t) - .18, 1) * 105cqw * var(--flicker, 1)); -webkit-mask: radial-gradient(circle var(--r) at calc(5% + var(--t) * 50%) 55%, #000 25%, rgb(0 0 0 / .45) 60%, transparent); mask: radial-gradient(circle var(--r) at calc(5% + var(--t) * 50%) 55%, #000 25%, rgb(0 0 0 / .45) 60%, transparent); }
+.umbra .pic { container-type: inline-size; }
+
+/* MindSpace: a slow breath out, and the thoughts come into focus */
+.live .mindspace:not(.done) .main { clip-path: circle(calc(var(--t) * var(--t) * 75%) at 50% 50%); }
+.live .mindspace .pic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(calc(1 + var(--t) * 5)); opacity: calc((1 - var(--t)) * clamp(0, var(--t) * 6, 1)); box-shadow: 0 0 0 2px #b3b8ff, 0 0 0 18px rgb(179 184 255 / .25), 0 0 0 44px rgb(179 184 255 / .12); }
+.live .mindspace .main span { --k: clamp(0, (var(--t) - .35 - var(--n) * .05) * 3.6, 1); opacity: var(--k); filter: blur(calc((1 - var(--k)) * 14px)); transform: translateX(calc((1 - var(--k)) * 3rem)); }
+
+/* Java: windows zoom open in steps, the way old desktops did it */
+.live .java .pic { background: none; }
+.live .java .pic::before { content: ""; position: absolute; inset: 0; border-radius: 8px; background: #17485a; opacity: clamp(0, var(--t) * 4, 1); }
+.live .win { --k: clamp(0, (var(--t) - .15) * 3, 1); --s: round(up, var(--k), .125); transform: translate(calc((1 - var(--s)) * -60%), calc((1 - var(--s)) * 90%)) scale(var(--s)); transform-origin: 0 100%; }
+.live .win.two { --k: clamp(0, (var(--t) - .45) * 2.6, 1); }
+
+/* ---------- The page compiles as you scroll: its own source turns into the design ---------- */
+[data-compile] { position: relative; }
+.source { position: absolute; inset: 0 -1.25rem; overflow: hidden; background: var(--bg); pointer-events: none; user-select: none; -webkit-user-select: none; }
+.source pre { margin: 0; padding: 1rem 1.25rem; font: 400 clamp(.72rem, 1.1vw, .9rem)/1.75 "Fira Code", monospace; color: #8b8b8b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source b { font-weight: 500; color: var(--cyan); } .source i { font-style: normal; color: var(--amber); }
+.scan { position: absolute; left: 50%; top: 0; width: 100vw; margin-left: -50vw; height: 2px; background: var(--cyan); box-shadow: 0 0 24px 5px rgb(0 188 212 / .6); pointer-events: none; }
+body { overflow-x: clip; }
+
+/* ---------- Certificates: a hand of cards that deals itself out ---------- */
+.certs a { transform-origin: 50% 90%; will-change: transform; }
+#viewer { padding: 0; border: 0; background: none; max-width: none; max-height: none; width: 100%; height: 100%; }
+#viewer[open] { display: grid; place-content: center; justify-items: center; gap: 1.25rem; }
+#viewer::backdrop { background: rgb(0 0 0 / .88); }
+#viewer img { width: auto; max-width: min(1100px, 92vw); max-height: 78svh; border-radius: 6px; }
+
+/* ---------- Moving between pages and into a certificate ---------- */
+@view-transition { navigation: auto; }
+.scene.umbra.now .pic, .demo .game { view-transition-name: torch; }
+::view-transition-group(torch), ::view-transition-group(cert) { animation-duration: .65s; animation-timing-function: cubic-bezier(.3, .9, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+@media (max-width: 860px) {
+  .scene { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.5rem; }
+  .scene p { margin-top: .7rem; } .scene .copy { font-size: 1rem; line-height: 1.55; }
+  .pic .phone { border-width: 3px; border-radius: 10px; right: 1%; }
+  .live .pic { width: min(100%, 30svh * 1.6); }
+  .live .alumnet .pic { width: min(100%, 23svh * 1.6); }
+  .win figcaption { font-size: .6rem; }
+  .reel button { width: 2.6rem; height: 2.75rem; padding: 0; font-size: 0; border: 0; position: relative; }
+  .reel button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; border-radius: 2px; background: #6b6b6b; }
+  .reel [aria-current]::after { background: var(--cyan); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
