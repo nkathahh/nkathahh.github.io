@@ -34,8 +34,15 @@ form.addEventListener('submit', async (e) => {
     if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
     form.reset();
     formStatus.textContent = 'Message sent. Thank you, I’ll reply by email.';
-  } catch {
-    formStatus.textContent = 'Your message wasn’t sent. Please email nellmuriuki@gmail.com instead.';
+  } catch (err) {
+    console.warn('Contact form:', err.message);
+    // Nothing typed is lost: the same message opens in the visitor's own email app
+    const { name, email, message } = Object.fromEntries(new FormData(form));
+    const link = document.createElement('a');
+    link.href = 'mailto:nellmuriuki@gmail.com?subject=' + encodeURIComponent('Message from ' + name) +
+      '&body=' + encodeURIComponent(message + '\n\n' + name + '\n' + email);
+    link.textContent = 'Send it from your email app';
+    formStatus.replaceChildren('The form isn’t working right now. ', link, ' and your message will already be filled in.');
   }
   button.disabled = false;
 });
